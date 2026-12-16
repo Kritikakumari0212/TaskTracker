@@ -1,0 +1,47 @@
+
+<div class="login-container">
+  <div class="login-card">
+
+    <h1>Task Tracker</h1>
+    <p class="subtitle">Login to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+      />
+
+      <small
+        *ngIf="loginForm.get('email')?.touched &&
+               loginForm.get('email')?.invalid">
+        Please enter a valid email.
+      </small>
+
+      <label>Password</label>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+      />
+
+      <small
+        *ngIf="loginForm.get('password')?.touched &&
+               loginForm.get('password')?.invalid">
+        Password is required.
+      </small>
+
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>
